@@ -1,0 +1,181 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --obsidian: #090707;
+  --charcoal: #171214;
+  --champagne: #d6ad63;
+  --metallic: #e7c17c;
+  --blush: #ef80ad;
+  --ivory: #fff8f0;
+  --cream: #f8f3ef;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory text-charcoal font-body antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: #d6ad63;
+  color: #090707;
+}
+
+/* Refined scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #171214;
+}
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(#e7c17c, #d6ad63);
+  border-radius: 8px;
+}
+
+@layer components {
+  .container-lux {
+    @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
+  }
+
+  .eyebrow {
+    @apply font-body text-[11px] sm:text-xs font-medium uppercase tracking-widest2 text-champagne;
+  }
+
+  .display-xl {
+    @apply font-display font-medium leading-[1.02] tracking-tight;
+  }
+
+  .gold-rule {
+    background: linear-gradient(90deg, transparent, #d6ad63 20%, #e7c17c 50%, #d6ad63 80%, transparent);
+    height: 1px;
+  }
+
+  .gold-text {
+    background: linear-gradient(105deg, #9a7433 0%, #d6ad63 30%, #f3ddab 50%, #d6ad63 70%, #9a7433 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .btn-lux {
+    @apply relative inline-flex items-center justify-center gap-3 overflow-hidden px-8 py-4 font-body text-[12px] font-medium uppercase tracking-[0.25em] transition-all duration-500;
+  }
+
+  .btn-gold {
+    @apply btn-lux bg-champagne text-obsidian hover:bg-metallic;
+  }
+
+  .btn-outline-light {
+    @apply btn-lux border border-white/40 text-white hover:border-champagne hover:text-champagne;
+  }
+
+  .btn-outline-dark {
+    @apply btn-lux border border-charcoal/30 text-charcoal hover:border-champagne hover:text-[#8a6a2f];
+  }
+
+  .img-frame {
+    @apply overflow-hidden bg-charcoal/5;
+  }
+
+  .card-lift {
+    @apply transition-all duration-500 hover:-translate-y-1.5 hover:shadow-[0_30px_60px_-20px_rgba(9,7,7,0.35)];
+  }
+}
+
+/* Mask reveal helper */
+.reveal-mask {
+  clip-path: inset(0 0 100% 0);
+}
+
+/* Lightbox */
+.lightbox-backdrop {
+  background: rgba(9, 7, 7, 0.94);
+  backdrop-filter: blur(8px);
+}
+
+/* Form fields (16px+ prevents iOS auto-zoom on focus) */
+.field-lux {
+  @apply w-full border border-charcoal/15 bg-white/70 px-5 py-3.5 font-body text-base text-charcoal placeholder:text-charcoal/40 outline-none transition-all duration-300 focus:border-champagne focus:bg-white focus:ring-2 focus:ring-champagne/25;
+}
+
+.field-dark {
+  @apply w-full border border-white/15 bg-white/5 px-5 py-3.5 font-body text-base text-ivory placeholder:text-ivory/35 outline-none transition-all duration-300 focus:border-champagne focus:bg-white/10 focus:ring-2 focus:ring-champagne/25;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Marquee */
+@keyframes marquee-x {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.animate-marquee {
+  animation: marquee-x 32s linear infinite;
+}
+
+/* Gentle float for hero accents */
+@keyframes float-soft {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-12px);
+  }
+}
+.animate-float-soft {
+  animation: float-soft 7s ease-in-out infinite;
+}
+
+/* Slow spin for orbital ring */
+@keyframes spin-slow {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.animate-spin-slow {
+  animation: spin-slow 40s linear infinite;
+}
+
+/* Shimmer sweep for gold buttons */
+.btn-gold::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.9s ease;
+}
+.btn-gold:hover::after {
+  transform: translateX(120%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-marquee,
+  .animate-float-soft,
+  .animate-spin-slow {
+    animation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
